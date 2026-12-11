@@ -10,6 +10,13 @@ class TestIDV(TestAdmin):
         response = self.client.start_idv('DU012345678901234567')
         self.assertEqual(response['uri'], '/admin/v2/identity_verification/DU012345678901234567/start')
 
+    def test_start_mobile_idv(self):
+        """ Test start identity verification process via Duo Mobile
+        """
+        response = self.client.start_mobile_idv('DU012345678901234567')
+        self.assertEqual(response['method'], 'POST')
+        self.assertEqual(response['uri'], '/admin/v2/identity_verification/DU012345678901234567/mobile_start')
+
     def test_get_idv_status(self):
         """ Test get identity verification process status
         """
