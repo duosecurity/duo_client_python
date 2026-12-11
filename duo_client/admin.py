@@ -3857,6 +3857,23 @@ class Admin(client.Client):
                 {}
                 )
 
+    def start_mobile_idv(self, user_id):
+        """
+        Start identity verification process using Duo Mobile. The user
+        receives a Duo Mobile notification to complete verification.
+
+        Args:
+            user_id (str) - The ID of the Duo user (required)
+
+        Returns (dict) - Dictionary containing details of IDV process
+        """
+        path = f"/admin/v2/identity_verification/{user_id}/mobile_start"
+        return self.json_api_call(
+                "POST",
+                path,
+                {}
+                )
+
     def cancel_idv(self, user_id, inquiry_id):
         """
         Cancel identity verification process
